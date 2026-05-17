@@ -298,7 +298,7 @@ export async function runDoctor(engine: BrainEngine | null, args: string[], dbSo
         const data = await resp.json() as { models?: Array<{ name: string }> };
         const ollamaModels = (data.models || []).map((m: { name: string }) => m.name.split(':')[0]);
         const knownNames = KNOWN_EMBED_MODELS.map(m => m.name);
-        const embedModels = ollamaModels.filter((m: string) => knownNames.includes(m));
+        const embedModels = ollamaModels.filter((m: string) => (knownNames as readonly string[]).includes(m));
         if (embedModels.length > 0) {
           const modelList = embedModels.map((m: string) => {
             const known = KNOWN_EMBED_MODELS.find(k => k.name === m);

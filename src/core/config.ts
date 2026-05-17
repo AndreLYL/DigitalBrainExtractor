@@ -58,6 +58,8 @@ export interface GBrainConfig {
     calendar_ids?: string[];
     doc_folders?: string[];
     message_chats?: string[];
+    bots?: Array<{ name: string; app_id: string; app_secret: string }>;
+    user_open_id?: string;
   };
 }
 
